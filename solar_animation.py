@@ -47,6 +47,8 @@ PREVIEW_MODE  = True    # True = fast preview window; False = full 4K export
 PREVIEW_SCALE = 0.25    # preview window size relative to full resolution (0.25 = quarter)
 PREVIEW_BG    = '#0d1117'  # preview background colour (ignored in export, which is transparent)
 SLIDER_MODE   = True   # True = interactive frame scrubber instead of playback (debug)
+PREVIEW_FPS   = 15      # playback FPS for preview only — lower = smoother real-time feel
+                        # export always uses FPS (60). Set to FPS to disable.
 
 # ── Timing (seconds) — absolute start of each narration-synced phase ─
 T_TEXT_EXIT   = 2.5    # on-screen title exits; chart pans from right-half to full width
@@ -1061,7 +1063,7 @@ if PREVIEW_MODE:
                 _play_state[0] = True
                 btn_play.label.set_text('⏸')
                 _play_anim[0] = animation.FuncAnimation(
-                    fig, _advance, interval=1000 / FPS, blit=False)
+                    fig, _advance, interval=1000 / PREVIEW_FPS, blit=False)
             fig.canvas.draw_idle()
 
         btn_play.on_clicked(_toggle_play)
@@ -1070,7 +1072,7 @@ if PREVIEW_MODE:
     else:
         print("Close the window to exit.\n")
         anim = animation.FuncAnimation(fig, update, frames=TOTAL_FRAMES,
-                                       interval=1000 / FPS, blit=False)
+                                       interval=1000 / PREVIEW_FPS, blit=False)
         plt.show()
 else:
     os.makedirs(PNG_DIR, exist_ok=True)
